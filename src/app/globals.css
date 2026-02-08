@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 45 86% 50%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 183 100% 74.3%;
+    --accent-foreground: 0 0% 13.3%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 45 86% 50%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 13.3%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 13.3%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 13.3%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 45 86% 50%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 17.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 17.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 183 100% 74.3%;
+    --accent-foreground: 0 0% 13.3%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20.9%;
+    --input: 0 0% 20.9%;
+    --ring: 45 86% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    @apply bg-primary/70 text-primary-foreground;
+  }
+}
+
+@layer utilities {
+  .shiny-text {
+    animation: shine 4s linear infinite;
+    background-image: linear-gradient(
+      to right,
+      hsl(var(--foreground)) 20%,
+      hsl(var(--primary)) 40%,
+      hsl(var(--primary)) 60%,
+      hsl(var(--foreground)) 80%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @keyframes shine {
+    to {
+      background-position: -200% center;
+    }
+  }
+
+  .spark {
+    position: fixed;
+    z-index: 9999;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: spark-animation 600ms ease-out forwards;
+    transform: translate(-50%, -50%);
+  }
+
+  @keyframes spark-animation {
+    0% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)))
+        scale(0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes beam-1 {
+    0%, 100% { transform: translateY(-20rem) scaleY(10); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    90% { transform: translateY(20rem) scaleY(10); opacity: 0; }
+  }
+  .animate-beam-1 {
+    animation: beam-1 15s linear infinite;
+  }
+
+  @keyframes beam-2 {
+    0%, 100% { transform: translateY(-10rem) scaleY(8); opacity: 0; }
+    15% { opacity: 0.8; }
+    75% { opacity: 0.8; }
+    95% { transform: translateY(15rem) scaleY(8); opacity: 0; }
+  }
+  .animate-beam-2 {
+    animation: beam-2 12s linear infinite 2s;
+  }
+
+  @keyframes beam-3 {
+    0%, 100% { transform: translateY(-15rem) scaleY(12); opacity: 0; }
+    25% { opacity: 0.6; }
+    70% { opacity: 0.6; }
+    85% { transform: translateY(18rem) scaleY(12); opacity: 0; }
+  }
+  .animate-beam-3 {
+    animation: beam-3 18s linear infinite 1s;
+  }
+
+  @keyframes beam-4 {
+    0%, 100% { transform: translateY(-8rem) scaleY(6); opacity: 0; }
+    10% { opacity: 0.7; }
+    80% { opacity: 0.7; }
+    90% { transform: translateY(12rem) scaleY(6); opacity: 0; }
+  }
+  .animate-beam-4 {
+    animation: beam-4 10s linear infinite 3s;
+  }
+
+  @keyframes beam-5 {
+    0%, 100% { transform: translateY(-25rem) scaleY(15); opacity: 0; }
+    20% { opacity: 0.9; }
+    80% { opacity: 0.9; }
+    95% { transform: translateY(25rem) scaleY(15); opacity: 0; }
+  }
+  .animate-beam-5 {
+    animation: beam-5 20s linear infinite;
+  }
+  
+  @keyframes glow {
+    0%, 100% { opacity: 0.2; transform: translate(-50%, -50%) scale(0.8); }
+    50% { opacity: 0.4; transform: translate(-50%, -50%) scale(1.2); }
+  }
+  .animate-glow {
+      animation: glow 8s ease-in-out infinite;
+  }
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background-color: hsl(var(--foreground));
+    left: calc(var(--x) * 1vw);
+    top: calc(var(--y) * 1vh);
+    width: calc(var(--s) * 1px);
+    height: calc(var(--s) * 1px);
+    animation: animate-particle var(--d) linear infinite;
+    opacity: var(--o);
+  }
+
+  @keyframes animate-particle {
+    0% {
+      transform: translateY(0vh);
+      opacity: var(--o);
+    }
+    100% {
+      transform: translateY(-100vh);
+      opacity: 0;
+    }
+  }
+
+  .animate-infinite-scroll {
+    animation: infinite-scroll 30s linear infinite;
+  }
+
+  @keyframes infinite-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .glare-hover {
+    @apply relative overflow-hidden;
+  }
+
+  .glare-hover::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: -150%;
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    transition: left .85s cubic-bezier(0.23, 1, 0.32, 1);
+    pointer-events: none;
+  }
+  
+  .glare-hover:hover::before {
+    left: 150%;
+  }
+
+  .typewriter-active {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    border-right: 3px solid hsl(var(--primary));
+    animation: typing-loop calc(var(--duration) * 2.5) steps(var(--steps), end) infinite, blink-caret .75s step-end infinite;
+  }
+  
+  @keyframes typing-loop {
+    0% { width: 0; }
+    40% { width: 100%; } /* type */
+    60% { width: 100%; } /* pause */
+    100% { width: 0; }    /* delete */
+  }
+
+  @keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: hsl(var(--primary)); }
+  }
+
+  .grid-distortion-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .grid-distortion-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(var(--grid-cols, 20), 1fr);
+    grid-template-rows: repeat(var(--grid-rows, 20), 1fr);
+    z-index: 0;
+  }
+
+  .grid-dot {
+    width: 3px;
+    height: 3px;
+    background-color: hsl(var(--foreground) / 0.2);
+    border-radius: 50%;
+    transition: transform 0.2s ease-out, background-color 0.2s ease-out;
+    justify-self: center;
+    align-self: center;
+  }
+
+  .animate-jump {
+    display: inline-block;
+    animation: jump 700ms ease-out;
+  }
+
+  @keyframes jump {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    20% {
+      transform: translateY(-6px);
+    }
+    40% {
+      transform: translateY(0);
+    }
+  }
+}

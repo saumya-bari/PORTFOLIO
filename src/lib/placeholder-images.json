@@ -1,0 +1,52 @@
+{
+  "placeholderImages": [
+    {
+      "id": "cyber-ops-sequence",
+      "description": "Cyber-ops interface sequence",
+      "imageUrl": "https://pmbirwgmtkgmsvdhfpyn.supabase.co/storage/v1/object/public/pORTFOLIO%20IMG/frame_{frame}_delay-0.041s.webp",
+      "imageHint": "cyberpunk interface"
+    },
+    {
+      "id": "nebula-sequence",
+      "description": "Nebula sequence",
+      "imageUrl": "https://images.unsplash.com/photo-1709142221334-290c5a72de26?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxuZWJ1bGElMjBzcGFjZXxlbnwwfHx8fDE3NzA0OTA1NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nebula space"
+    },
+    {
+      "id": "fau-g-highlight",
+      "description": "FAU-G Domination game characters",
+      "imageUrl": "https://static.digit.in/fau-g-domination-main-thumbnail.png",
+      "imageHint": "game characters"
+    },
+    {
+      "id": "project-cover-1",
+      "description": "Project cover image",
+      "imageUrl": "https://www.apporto.com/wp-content/uploads/2025/11/ca320fe6-4255-45d7-85f2-29b90c9ccbe5.jpeg",
+      "imageHint": "tech abstract"
+    },
+    {
+      "id": "project-cover-2",
+      "description": "Project cover image",
+      "imageUrl": "https://images.unsplash.com/photo-1633098096956-afdc8bcc8552?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb2RlJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzcwMzkzMDQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "code abstract"
+    },
+    {
+      "id": "project-cover-3",
+      "description": "Project cover image",
+      "imageUrl": "https://images.unsplash.com/photo-1616080808758-b8a2fc2ec5d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXNpZ24lMjBwYXR0ZXJufGVufDB8fHx8MTc3MDQ5MjM4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "design pattern"
+    },
+    {
+      "id": "gaming-achievement-1",
+      "description": "Gaming achievement background",
+      "imageUrl": "https://images.unsplash.com/photo-1762345127396-ac4a970436c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0cm9waHklMjBhd2FyZHxlbnwwfHx8fDE3NzA0MDg4NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "trophy award"
+    },
+    {
+      "id": "gaming-achievement-2",
+      "description": "Gaming achievement background",
+      "imageUrl": "https://www.xtrafondos.com/wallpapers/free-fire-logo-3537.jpg",
+      "imageHint": "Free Fire"
+    }
+  ]
+}
